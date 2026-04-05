@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>جستجوی طلبات</title>
+</head>
+<body style="text-align:center; direction:rtl; font-family:Arial;">
+
+<h2>جستجوی طلبات</h2>
+
+<input type="text" id="search" placeholder="نام را بنویس..." onkeyup="search()">
+
+<div id="result"></div>
+
+<script>
+const data = [
+  {name:"سید صمیم", amount:"$500"},
+  {name:"ابراهیم مددی", amount:"$6483"},
+  {name:"محمد حنیف", amount:"$195"},
+  {name:"نقیب الله", amount:"$2082"}
+];
+
+function search(){
+  let input = document.getElementById("search").value;
+  let result = "";
+
+  data.forEach(item => {
+    if(item.name.includes(input)){
+      result += item.name + " - " + item.amount + "<br>";
+    }
+  });
+
+  document.getElementById("result").innerHTML = result;
+}
+</script>
+
+</body>
+</html>
